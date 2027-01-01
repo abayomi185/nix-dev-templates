@@ -61,27 +61,26 @@
     });
 
     # Non-system-specific outputs
-    templates = {
-      expo = {
-        path = ./expo;
-        description = "Expo development environment";
+    templates =
+      builtins.mapAttrs (name: title: {
+        path = ./${name};
+        description = "${title} development environment";
+      }) {
+        aws-sam = "AWS SAM";
+        bun = "Bun";
+        c-cpp = "C and C++";
+        deno = "Deno";
+        expo = "Expo";
+        go = "Go";
+        kubernetes = "Kubernetes";
+        node = "Node";
+        openscad = "OpenSCAD";
+        platformio = "PlatformIO";
+        python = "Python";
+        rust = "Rust";
+        rust_esp32 = "Rust for ESP32";
+        rust_esp32_riscv = "Rust for ESP32 (RISC-V)";
+        rustup = "Rust through rustup";
       };
-      go = {
-        path = ./go;
-        description = "Go development environment";
-      };
-      node = {
-        path = ./node;
-        description = "Node development environment";
-      };
-      openscad = {
-        path = ./openscad;
-        description = "OpenSCAD development environment";
-      };
-      rust = {
-        path = ./rust;
-        description = "Rust development environment";
-      };
-    };
   };
 }

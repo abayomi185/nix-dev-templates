@@ -1,60 +1,61 @@
-# Nix Dev Templates using Flakes
+# Nix dev templates
 
-> Inspired by [the-nix-way/dev-templates](https://github.com/the-nix-way/dev-templates)
+Nix flakes to start a project with. Each one is a dev shell for a language or tool, pinned by its own `flake.lock`.
 
-[![built with nix](https://builtwithnix.org/badge.svg)](https://builtwithnix.org)
+Based on [the-nix-way/dev-templates](https://github.com/the-nix-way/dev-templates).
 
-To initialize (where `${ENV}` is listed in the table below):
+## Use one
 
-```shell
-nix flake init --template github:the-nix-way/dev-templates#${ENV}
-```
-
-Here's an example (for the [`rust`](./rust) template):
+Add a template to the folder you are in:
 
 ```shell
-# Initialize in the current project
 nix flake init --template github:abayomi185/nix-dev-templates#rust
-
-# Create a new project
-nix flake new --template github:abayomi185/nix-dev-templates#rust ${NEW_PROJECT_DIRECTORY}
 ```
 
-You can also use these flakes directly, one off using:
+Or start a new folder:
 
 ```shell
-nix develop github:abayomi185/nix-dev-templates#rust
+nix flake new --template github:abayomi185/nix-dev-templates#rust my-project
 ```
 
-Or perpetually by putting into your `.envrc`, the following (see: [Determinate systems - Nix Direnv](https://determinate.systems/posts/nix-direnv/)):
+Then run `nix develop`. With [nix-direnv](https://github.com/nix-community/nix-direnv), run `direnv allow` once and the shell loads each time you enter the folder.
+
+## Use one without copying it
+
+For a one-off shell:
+
+```shell
+nix develop "github:abayomi185/nix-dev-templates?dir=rust"
+```
+
+Or in a project's `.envrc`, with a `rev` if you want it pinned:
 
 ```shell
 use flake "github:abayomi185/nix-dev-templates?dir=rust"
-# or
-use flake "github:abayomi185/nix-dev-templates?dir=python&rev=f888276eeece760339aad5f9009a8e4d3a89b264"
 ```
 
-## How to use the templates
+## Templates
 
-Once your preferred template has been initialized, you can use the provided shell in two ways:
+| For | Template |
+| :-- | :-- |
+| AWS SAM | [`aws-sam`](./aws-sam/) |
+| Bun | [`bun`](./bun/) |
+| C and C++ | [`c-cpp`](./c-cpp/) |
+| Deno | [`deno`](./deno/) |
+| Expo | [`expo`](./expo/) |
+| Go | [`go`](./go/) |
+| Kubernetes | [`kubernetes`](./kubernetes/) |
+| Node | [`node`](./node/) |
+| OpenSCAD | [`openscad`](./openscad/) |
+| PlatformIO | [`platformio`](./platformio/) |
+| Python | [`python`](./python/) |
+| Rust | [`rust`](./rust/) |
+| Rust for ESP32 | [`rust_esp32`](./rust_esp32/) |
+| Rust for ESP32 (RISC-V) | [`rust_esp32_riscv`](./rust_esp32_riscv/) |
+| Rust through rustup | [`rustup`](./rustup/) |
 
-1. If you have [`nix-direnv`][nix-direnv] installed, you can initialize the environment by running `direnv allow`.
-2. If you don't have `nix-direnv` installed, you can run `nix develop` to open up the Nix-defined shell.
+Run `nix flake show github:abayomi185/nix-dev-templates` to list them from a terminal.
 
-## Available templates
+## Licence
 
-| Language/framework/tool | Template                      |
-| :---------------------- | :---------------------------- |
-| [AWS-SAM]               | [`aws-sam`](./aws-sam/)       |
-| [Bun]                   | [`bun`](./bun/)               |
-| [Expo]                  | [`expo`](./expo/)             |
-| [Deno]                  | [`deno`](./deno/)             |
-| [Go]                    | [`go`](./go/)                 |
-| [Kubernetes]            | [`yaml`](./kubernetes/)       |
-| [Nix]                   | [`nix`](./nix/)               |
-| [node]                  | [`node`](./node/)             |
-| [Python]                | [`python`](./python/)         |
-| [Rust]                  | [`rust`](./rust/)             |
-| [Rustup]                | [`rustup`](./rustup/)         |
-| [Rust ESP32]            | [`rust_esp32`](./rust_esp32/) |
-| [Zig]                   | [`zig`](./zig/)               |
+[MIT](./LICENSE)
